@@ -1,0 +1,351 @@
+/* ==================== EXPORT PANEL - ENTERPRISE DESIGN ==================== */
+
+.export-panel {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.export-panel h3 {
+  margin: 0 0 24px 0;
+  color: #1a202c;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.no-data-message {
+  color: #718096;
+  font-size: 14px;
+  padding: 32px;
+  text-align: center;
+  background: #f7fafc;
+  border-radius: 8px;
+  border: 2px dashed #cbd5e0;
+}
+
+/* ==================== GRID LAYOUT ==================== */
+
+.export-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ==================== EXPORT CARD BASE STYLES ==================== */
+
+.export-section {
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.export-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.export-section:hover::before {
+  opacity: 1;
+}
+
+.export-section h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-description {
+  font-size: 13px;
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* ==================== STANDARD EXPORT CARD ==================== */
+
+.export-section:nth-child(1) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.export-section:nth-child(1)::before {
+  background: linear-gradient(90deg, #ffffff, transparent);
+}
+
+.export-section:nth-child(1) h4 {
+  color: white;
+}
+
+.export-section:nth-child(1) .section-description {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Standard Export - Compact Options */
+.export-options {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.export-options label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.export-options label:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.export-options input[type="radio"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+.metadata-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.metadata-checkbox input[type="checkbox"] {
+  cursor: pointer;
+  margin: 0;
+}
+
+/* ==================== BDD EXPORT CARD ==================== */
+
+.bdd-section {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+}
+
+.bdd-section::before {
+  background: linear-gradient(90deg, #ffffff, transparent);
+}
+
+.bdd-section h4,
+.bdd-section .section-description {
+  color: white;
+}
+
+/* ==================== STEP DEFINITIONS CARD ==================== */
+
+.step-def-section {
+  background: linear-gradient(135deg, #5f72bd 0%, #9921e8 100%);
+  color: white;
+}
+
+.step-def-section::before {
+  background: linear-gradient(90deg, #ffffff, transparent);
+}
+
+.step-def-section h4,
+.step-def-section .section-description {
+  color: white;
+}
+
+/* ==================== EXPORT BUTTONS ==================== */
+
+.export-btn {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.export-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.export-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.export-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.export-btn:active {
+  transform: translateY(-1px);
+}
+
+.export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.export-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button colors for each section */
+.export-section:nth-child(1) .export-btn {
+  background: white;
+  color: #667eea;
+}
+
+.bdd-section .export-btn {
+  background: white;
+  color: #11998e;
+}
+
+.step-def-section .export-btn {
+  background: white;
+  color: #9921e8;
+}
+
+/* ==================== CLEAR SECTION ==================== */
+
+.clear-section {
+  background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+
+.clear-section .export-btn {
+  background: white;
+  color: #fc8181;
+  padding: 10px 20px;
+}
+
+.clear-section .export-btn:hover {
+  background: #fff5f5;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 1024px) {
+  .export-sections-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .export-panel {
+    padding: 16px;
+  }
+
+  .export-panel h3 {
+    font-size: 18px;
+  }
+
+  .export-options {
+    flex-direction: column;
+  }
+
+  .export-btn {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.export-section {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+.export-section:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.export-section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.export-section:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ==================== LOADING STATE ==================== */
+
+.export-btn.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.export-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

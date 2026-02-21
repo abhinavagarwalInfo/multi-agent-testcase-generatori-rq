@@ -1,0 +1,432 @@
+/* ============================================
+   TEST CASE LIST - ENTERPRISE DESIGN
+   ============================================ */
+
+.test-case-list-container {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.test-case-list-header {
+  background: white;
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.test-case-list-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.test-case-list-icon {
+  font-size: 2rem;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.test-case-list-subtitle {
+  font-size: 0.9375rem;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+/* Test Case Grid */
+.test-case-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem 2.5rem;
+  background: white;
+  border-radius: 0 0 1.5rem 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f3f4f6;
+}
+
+/* Individual Test Case Card */
+.test-case-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+  border: 2px solid #e5e7eb;
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.4s ease-out backwards;
+}
+
+.test-case-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.test-case-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.2);
+  transform: translateY(-4px);
+  background: white;
+}
+
+.test-case-card:hover::before {
+  transform: scaleX(1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Card animation delay */
+.test-case-card:nth-child(1) { animation-delay: 0.05s; }
+.test-case-card:nth-child(2) { animation-delay: 0.1s; }
+.test-case-card:nth-child(3) { animation-delay: 0.15s; }
+.test-case-card:nth-child(4) { animation-delay: 0.2s; }
+.test-case-card:nth-child(5) { animation-delay: 0.25s; }
+.test-case-card:nth-child(6) { animation-delay: 0.3s; }
+
+/* Card Header */
+.test-case-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.test-case-id-wrapper {
+  flex: 1;
+}
+
+.test-case-id {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #2563eb;
+  font-family: 'SF Mono', Monaco, monospace;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  border: 1px solid #bfdbfe;
+}
+
+.test-case-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Badges */
+.test-case-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.badge-priority-high {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.badge-priority-medium {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border: 1px solid #fbbf24;
+}
+
+.badge-priority-low {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.badge-type-positive {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.badge-type-negative {
+  background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+  color: #9f1239;
+  border: 1px solid #fda4af;
+}
+
+.badge-type-corner {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  color: #3730a3;
+  border: 1px solid #a5b4fc;
+}
+
+/* Card Content Sections */
+.test-case-section {
+  margin-bottom: 1.25rem;
+}
+
+.test-case-section:last-child {
+  margin-bottom: 0;
+}
+
+.test-case-section-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.625rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-icon {
+  width: 3px;
+  height: 0.875rem;
+  background: linear-gradient(180deg, #2563eb, #7c3aed);
+  border-radius: 2px;
+}
+
+.test-case-section-content {
+  font-size: 0.9375rem;
+  color: #374151;
+  line-height: 1.6;
+  padding-left: 1rem;
+}
+
+/* Steps List */
+.test-case-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.test-case-step {
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #f9fafb 0%, white 100%);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: #374151;
+  border-left: 3px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.test-case-step:hover {
+  border-left-color: #2563eb;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.test-case-step:last-child {
+  margin-bottom: 0;
+}
+
+/* Test Data Table */
+.test-data-table {
+  background: linear-gradient(135deg, #f9fafb 0%, white 100%);
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  border: 1px solid #e5e7eb;
+}
+
+.test-data-row {
+  display: flex;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.test-data-row:last-child {
+  border-bottom: none;
+}
+
+.test-data-key {
+  flex: 0 0 40%;
+  font-weight: 600;
+  color: #6b7280;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.test-data-value {
+  flex: 1;
+  color: #111827;
+  font-size: 0.875rem;
+  font-family: 'SF Mono', Monaco, monospace;
+  background: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+}
+
+/* Preconditions & Postconditions */
+.conditions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.condition-item {
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  font-size: 0.875rem;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.condition-item:last-child {
+  margin-bottom: 0;
+}
+
+.condition-item::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Tags */
+.test-case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  padding: 0.25rem 0.625rem;
+  background: #f3f4f6;
+  color: #4b5563;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.tag:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+/* Empty State */
+.test-case-list-empty {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 1.125rem;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .test-case-list {
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .test-case-list-header,
+  .test-case-list {
+    padding: 1.5rem;
+  }
+  
+  .test-case-list {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .test-case-card {
+    padding: 1.5rem;
+  }
+  
+  .test-case-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .test-case-badges {
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+  }
+  
+  .test-data-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .test-data-key {
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .test-case-list-title {
+    font-size: 1.5rem;
+  }
+  
+  .test-case-title {
+    font-size: 1rem;
+  }
+  
+  .test-case-section-content {
+    font-size: 0.875rem;
+  }
+}

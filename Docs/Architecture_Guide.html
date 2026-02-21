@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Test Case Generator - Complete Architecture Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px 60px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #34495e;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #2980b9;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #16a085;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+        
+        pre code {
+            background: transparent;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        
+        .diagram {
+            background: #ecf0f1;
+            border: 2px solid #95a5a6;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .important {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 30px 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            border-left: none;
+            padding-left: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .toc a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 3px solid #3498db;
+            margin-bottom: 30px;
+        }
+        
+        .header .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .flow-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #3498db;
+            margin: 10px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            pre, .diagram {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏗️ QA Test Case Generator</h1>
+            <div class="subtitle">Complete Architecture & Flow Guide</div>
+            <p style="margin-top: 10px; color: #7f8c8d;">Version 1.0 | February 2026</p>
+        </div>
+
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <ul>
+                <li><a href="#overview">1. Architecture Overview</a></li>
+                <li><a href="#tech-stack">2. Technology Stack</a></li>
+                <li><a href="#flow">3. Complete Flow - Step by Step</a></li>
+                <li><a href="#agents">4. Multi-Agent System Detailed</a></li>
+                <li><a href="#communication">5. Agent Communication</a></li>
+                <li><a href="#rag">6. RAG Implementation</a></li>
+                <li><a href="#api">7. API Layer</a></li>
+                <li><a href="#frontend">8. Frontend Architecture</a></li>
+                <li><a href="#storage">9. File Storage & Session Management</a></li>
+                <li><a href="#summary">10. Summary</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="overview">
+            <h2>1. Architecture Overview</h2>
+            
+            <p>The QA Test Case Generator is a sophisticated multi-agent system that leverages <strong>RAG (Retrieval-Augmented Generation)</strong> and <strong>local LLMs</strong> to generate context-aware test cases from various input formats.</p>
+
+            <div class="diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    FRONTEND (React)                          │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
+│  │ Input Form   │  │ Test Case    │  │ Export       │      │
+│  │ Component    │  │ Display      │  │ Panel        │      │
+│  └──────────────┘  └──────────────┘  └──────────────┘      │
+└────────────────────────┬────────────────────────────────────┘
+                         │ HTTP/REST API
+                         ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   BACKEND (FastAPI)                          │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │              ORCHESTRATOR AGENT                       │   │
+│  │         (Coordinates Workflow)                        │   │
+│  └──────────────────────┬───────────────────────────────┘   │
+│         ┌───────────────┴───────────────┐                   │
+│         ▼                               ▼                    │
+│  ┌─────────────┐              ┌──────────────┐             │
+│  │  Document   │──────────────│   Context    │             │
+│  │  Processor  │              │   Analyzer   │             │
+│  └─────────────┘              └──────┬───────┘             │
+│                                      ▼                       │
+│                              ┌──────────────┐              │
+│                              │ Test Case    │              │
+│                              │ Generator    │              │
+│                              └──────┬───────┘              │
+│                                      ▼                       │
+│                              ┌──────────────┐              │
+│                              │  Validator   │              │
+│                              └──────┬───────┘              │
+│                                      ▼                       │
+│                              ┌──────────────┐              │
+│                              │BDD Converter │              │
+│                              └──────────────┘              │
+└─────────────────────────────────────────────────────────────┘
+                         │                │
+        ┌────────────────┴────────┐      │
+        ▼                         ▼       ▼
+┌──────────────┐         ┌──────────────┐ ┌──────────────┐
+│   ChromaDB   │         │    Ollama    │ │ File Storage │
+│ (Vector DB)  │         │    (LLM)     │ │  (Local)     │
+└──────────────┘         └──────────────┘ └──────────────┘
+            </div>
+
+            <h3>Key Components</h3>
+            <ul>
+                <li><strong>Frontend:</strong> React-based user interface</li>
+                <li><strong>Backend:</strong> FastAPI Python server</li>
+                <li><strong>Multi-Agent System:</strong> 6 specialized agents</li>
+                <li><strong>Vector Database:</strong> ChromaDB for semantic search</li>
+                <li><strong>LLM:</strong> Ollama (local, privacy-first)</li>
+            </ul>
+        </div>
+
+        <div class="section" id="tech-stack">
+            <h2>2. Technology Stack</h2>
+
+            <h3>Frontend Technologies</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>Version</th>
+                </tr>
+                <tr>
+                    <td>Framework</td>
+                    <td>React</td>
+                    <td>18.2+</td>
+                </tr>
+                <tr>
+                    <td>HTTP Client</td>
+                    <td>Axios</td>
+                    <td>1.6+</td>
+                </tr>
+                <tr>
+                    <td>File Upload</td>
+                    <td>React Dropzone</td>
+                    <td>Latest</td>
+                </tr>
+                <tr>
+                    <td>Notifications</td>
+                    <td>React Toastify</td>
+                    <td>Latest</td>
+                </tr>
+                <tr>
+                    <td>State Management</td>
+                    <td>React Hooks (useState)</td>
+                    <td>Built-in</td>
+                </tr>
+            </table>
+
+            <h3>Backend Technologies</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>Framework</td>
+                    <td>FastAPI</td>
+                    <td>High-performance async API</td>
+                </tr>
+                <tr>
+                    <td>Server</td>
+                    <td>Uvicorn</td>
+                    <td>ASGI server</td>
+                </tr>
+                <tr>
+                    <td>Validation</td>
+                    <td>Pydantic</td>
+                    <td>Data models & validation</td>
+                </tr>
+                <tr>
+                    <td>PDF Processing</td>
+                    <td>PyPDF2</td>
+                    <td>Text extraction from PDFs</td>
+                </tr>
+                <tr>
+                    <td>DOCX Processing</td>
+                    <td>python-docx</td>
+                    <td>Word document parsing</td>
+                </tr>
+                <tr>
+                    <td>Image Processing</td>
+                    <td>Pillow + pytesseract</td>
+                    <td>OCR on images</td>
+                </tr>
+                <tr>
+                    <td>Web Scraping</td>
+                    <td>aiohttp + BeautifulSoup4</td>
+                    <td>Async URL scraping</td>
+                </tr>
+                <tr>
+                    <td>Vector DB</td>
+                    <td>ChromaDB</td>
+                    <td>Semantic search & embeddings</td>
+                </tr>
+                <tr>
+                    <td>LLM</td>
+                    <td>Ollama</td>
+                    <td>Local model inference</td>
+                </tr>
+                <tr>
+                    <td>Export</td>
+                    <td>openpyxl + pandas</td>
+                    <td>Excel/CSV generation</td>
+                </tr>
+            </table>
+
+            <h3>AI/ML Stack</h3>
+            <div class="success">
+                <strong>LLM Provider:</strong> Ollama (runs locally, no cloud)<br>
+                <strong>Default Model:</strong> llama2:7b-chat-q4_0 (quantized for speed)<br>
+                <strong>Embedding Model:</strong> nomic-embed-text (768 dimensions)<br>
+                <strong>Vector Database:</strong> ChromaDB with cosine similarity
+            </div>
+        </div>
+
+        <div class="section" id="flow">
+            <h2>3. Complete Flow - Step by Step</h2>
+
+            <h3>Flow 1: Upload Document</h3>
+            
+            <div class="flow-box">User selects PDF file</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">React Dropzone captures file</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">POST /api/v1/upload with FormData</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Backend saves to data/uploads/</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Generate session_id (UUID)</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Store in active_sessions{}</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Return session_id to frontend</div>
+
+            <h3>Flow 2: Generate Test Cases (Multi-Agent Pipeline)</h3>
+
+            <div class="flow-box">User clicks "Generate Test Cases"</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">POST /api/v1/generate</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Orchestrator creates AgentContext</div>
+            <div class="arrow">↓</div>
+            
+            <div class="note">
+                <strong>Step 1: Document Processor Agent</strong><br>
+                • Extracts text from PDF using PyPDF2<br>
+                • Output: processed_content = "full document text"
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="note">
+                <strong>Step 2: Context Analyzer Agent (RAG)</strong><br>
+                • Chunks document (800 chars, 150 overlap)<br>
+                • Generates embeddings via Ollama<br>
+                • Stores in ChromaDB<br>
+                • Extracts features using LLM<br>
+                • Output: features = ["Login", "Password", ...]
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="note">
+                <strong>Step 3: Test Generator Agent</strong><br>
+                • For each feature: retrieve relevant context from ChromaDB<br>
+                • Call Ollama LLM with feature + context<br>
+                • Parse structured output<br>
+                • Output: test_cases = [TestCase(...), ...]
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="note">
+                <strong>Step 4: Validator Agent</strong><br>
+                • Remove duplicates<br>
+                • Validate completeness<br>
+                • Apply priority filters<br>
+                • Output: validated test_cases[]
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="note">
+                <strong>Step 5: BDD Converter Agent</strong><br>
+                • Group by feature/module<br>
+                • Convert to Gherkin format<br>
+                • Create .feature files<br>
+                • Output: bdd_features = {filename: content}
+            </div>
+
+            <div class="arrow">↓</div>
+            <div class="flow-box">Return test cases + metadata to frontend</div>
+        </div>
+
+        <div class="section" id="agents">
+            <h2>4. Multi-Agent System Detailed</h2>
+
+            <h3>Agent 1: Document Processor</h3>
+            <p><strong>Purpose:</strong> Extract raw text from any input format</p>
+            <p><strong>Supported Formats:</strong></p>
+            <ul>
+                <li><code>TEXT</code> - Direct pass-through</li>
+                <li><code>PDF</code> - PyPDF2 extraction</li>
+                <li><code>DOCX</code> - python-docx parsing</li>
+                <li><code>IMAGE</code> - Tesseract OCR</li>
+                <li><code>URL</code> - aiohttp + BeautifulSoup scraping</li>
+                <li><code>FIGMA</code> - Figma API integration</li>
+            </ul>
+
+            <pre><code>async def execute(self, context: AgentContext):
+    if context.input_type == InputType.PDF:
+        context.processed_content = await self._process_pdf(
+            context.raw_content
+        )
+    elif context.input_type == InputType.URL:
+        context.processed_content = await self._process_url(
+            context.raw_content
+        )
+    # ... more formats
+    return context</code></pre>
+
+            <h3>Agent 2: Context Analyzer (RAG)</h3>
+            <p><strong>Purpose:</strong> Create searchable knowledge base using RAG</p>
+            
+            <h4>RAG Pipeline Steps:</h4>
+            <ol>
+                <li><strong>Chunking:</strong> Split document into 800-char chunks with 150-char overlap</li>
+                <li><strong>Embedding:</strong> Generate 768-dimensional vectors using <code>nomic-embed-text</code></li>
+                <li><strong>Storage:</strong> Store in ChromaDB with metadata</li>
+                <li><strong>Feature Extraction:</strong> Use LLM to identify distinct features</li>
+                <li><strong>Retrieval:</strong> Enable semantic search for relevant context</li>
+            </ol>
+
+            <div class="important">
+                <strong>Why RAG is Critical:</strong><br>
+                Without RAG: 100-page document → LLM sees only 10 pages → Generic test cases<br>
+                With RAG: 100-page document → 200 chunks indexed → Retrieve only relevant 3 chunks per feature → Focused, accurate test cases
+            </div>
+
+            <h3>Agent 3: Test Generator</h3>
+            <p><strong>Purpose:</strong> Generate test cases using LLM with RAG context</p>
+            
+            <h4>Generation Process:</h4>
+            <pre><code>For each feature:
+  1. Query ChromaDB for relevant chunks (semantic search)
+  2. Construct LLM prompt with feature + context
+  3. Call Ollama API
+  4. Parse structured output
+  5. Create TestCase objects with:
+     - ID, Description, Steps
+     - Test Data, Expected Output
+     - Priority (HIGH/MEDIUM/LOW)
+     - Type (POSITIVE/NEGATIVE/CORNER)</code></pre>
+
+            <h3>Agent 4: Validator</h3>
+            <p><strong>Purpose:</strong> Quality control and filtering</p>
+            <ul>
+                <li>Remove duplicate test cases (by description)</li>
+                <li>Validate required fields present</li>
+                <li>Check minimum step count</li>
+                <li>Apply priority filters (based on user config)</li>
+                <li>Ensure no placeholder text</li>
+            </ul>
+
+            <h3>Agent 5: BDD Converter</h3>
+            <p><strong>Purpose:</strong> Convert to Gherkin/BDD format</p>
+            <ul>
+                <li>Group test cases by feature/module</li>
+                <li>Generate Feature headers</li>
+                <li>Extract common Background steps</li>
+                <li>Categorize steps as Given/When/Then</li>
+                <li>Create data tables from test_data</li>
+                <li>Output: .feature files ready for Cucumber/SpecFlow</li>
+            </ul>
+
+            <h3>Agent 6: Export Agent</h3>
+            <p><strong>Purpose:</strong> Format and export test cases</p>
+            <ul>
+                <li><strong>Excel:</strong> Multi-sheet workbook with formatting</li>
+                <li><strong>CSV:</strong> Simple comma-separated format</li>
+                <li><strong>BDD ZIP:</strong> Multiple .feature files in archive</li>
+            </ul>
+        </div>
+
+        <div class="section" id="communication">
+            <h2>5. Agent Communication</h2>
+
+            <p>All agents communicate through a shared <code>AgentContext</code> object:</p>
+
+            <pre><code>class AgentContext:
+    session_id: str
+    input_type: InputType
+    
+    # Populated by agents in sequence:
+    raw_content: str           # Step 0: Initial input
+    processed_content: str     # Step 1: Document Processor
+    features: List[str]        # Step 2: Context Analyzer
+    test_cases: List[TestCase] # Step 3: Test Generator
+    
+    metadata: Dict             # Shared information
+        ├─ bdd_features: {}    # Step 5: BDD Converter
+        ├─ processing_time
+        └─ options</code></pre>
+
+            <div class="diagram">
+Context Object Flow:
+
+Orchestrator creates context
+        ↓
+Document Processor reads raw_content, writes processed_content
+        ↓
+Context Analyzer reads processed_content, writes features
+        ↓
+Test Generator reads features, writes test_cases
+        ↓
+Validator reads/modifies test_cases
+        ↓
+BDD Converter reads test_cases, writes metadata['bdd_features']
+        ↓
+Final context returned to Orchestrator
+            </div>
+        </div>
+
+        <div class="section" id="rag">
+            <h2>6. RAG Implementation</h2>
+
+            <h3>What is RAG?</h3>
+            <p><strong>Retrieval-Augmented Generation</strong> combines:</p>
+            <ul>
+                <li><strong>Retrieval:</strong> Search relevant information from knowledge base</li>
+                <li><strong>Generation:</strong> Use LLM to generate output with retrieved context</li>
+            </ul>
+
+            <h3>RAG Architecture</h3>
+            <div class="diagram">
+Document (100 pages)
+        ↓
+    Chunking (800 chars each)
+        ↓
+    200 chunks created
+        ↓
+┌───────────────────────┐
+│   Embedding Process   │
+│  (each chunk → 768D   │
+│      vector)          │
+└───────────┬───────────┘
+            ↓
+    Store in ChromaDB
+    (200 vectors with metadata)
+            ↓
+┌───────────────────────┐
+│  Generation Time:     │
+│  Query: "User Auth"   │
+│         ↓             │
+│  Embed query          │
+│         ↓             │
+│  Search ChromaDB      │
+│  (cosine similarity)  │
+│         ↓             │
+│  Return top 3 chunks  │
+└───────────┬───────────┘
+            ↓
+    Chunks 15, 47, 189
+    (most relevant)
+            ↓
+    Combine into context
+            ↓
+    LLM Prompt:
+    Feature: User Auth
+    Context: [3 chunks]
+    Generate test cases
+            ↓
+    Context-aware results!
+            </div>
+
+            <h3>Embedding Example</h3>
+            <table>
+                <tr>
+                    <th>Input Text</th>
+                    <th>Embedding (768 dimensions)</th>
+                </tr>
+                <tr>
+                    <td>"User authentication with email"</td>
+                    <td>[0.023, -0.156, 0.089, ..., 0.234]</td>
+                </tr>
+            </table>
+
+            <h3>Why ChromaDB?</h3>
+            <ul>
+                <li>✅ Embedded vector database (no separate server)</li>
+                <li>✅ Persistent storage</li>
+                <li>✅ Fast cosine similarity search</li>
+                <li>✅ Simple Python API</li>
+                <li>✅ Handles millions of vectors</li>
+            </ul>
+        </div>
+
+        <div class="section" id="api">
+            <h2>7. API Layer</h2>
+
+            <h3>Available Endpoints</h3>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/v1/upload</td>
+                    <td>Upload PDF/DOCX/Image files</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/v1/generate</td>
+                    <td>Generate test cases from any input</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/testcases/{session_id}</td>
+                    <td>Retrieve generated test cases</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/v1/export</td>
+                    <td>Export to Excel or CSV</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/v1/export/bdd</td>
+                    <td>Export as BDD feature files (ZIP)</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/download/{filename}</td>
+                    <td>Download exported file</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/v1/session/{session_id}</td>
+                    <td>Clear session data</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/health</td>
+                    <td>System health check</td>
+                </tr>
+            </table>
+
+            <h3>Request/Response Models</h3>
+            <p>All API models use <strong>Pydantic</strong> for automatic validation:</p>
+            <pre><code>class GenerateRequest(BaseModel):
+    input_type: InputType      # Enum: TEXT, PDF, DOCX, etc.
+    content: Optional[str]     # Text content or URL
+    session_id: Optional[str]  # From upload step
+    options: Dict[str, Any]    # User configuration
+
+class GenerateResponse(BaseModel):
+    session_id: str
+    status: str
+    test_cases: List[TestCase]
+    total_count: int
+    processing_time: float
+    metadata: Dict</code></pre>
+        </div>
+
+        <div class="section" id="frontend">
+            <h2>8. Frontend Architecture</h2>
+
+            <h3>Component Hierarchy</h3>
+            <div class="diagram">
+App.js (Main Container)
+├── Header
+├── ConfigurationPanel
+│   └── Collapsible options UI
+├── InputForm
+│   ├── Input Type Selector
+│   ├── Text Area
+│   ├── File Upload (Dropzone)
+│   ├── URL Input
+│   └── Figma Input
+├── Loading Spinner (conditional)
+├── Stats Panel (conditional)
+├── ExportPanel
+│   ├── Export to Excel button
+│   ├── Export to CSV button
+│   ├── Export to BDD button
+│   └── Clear All button
+└── TestCaseList
+    └── TestCase cards (mapped from state)
+            </div>
+
+            <h3>State Management</h3>
+            <pre><code>const [testCases, setTestCases] = useState([]);
+const [sessionId, setSessionId] = useState(null);
+const [loading, setLoading] = useState(false);
+const [config, setConfig] = useState(getDefaultConfig());</code></pre>
+
+            <h3>API Service Layer</h3>
+            <p>Centralized API calls using Axios:</p>
+            <pre><code>const apiService = {
+    uploadFile(file, inputType),
+    generateTestCases(data),
+    exportTestCases(sessionId, format),
+    exportBDDFeatures(sessionId)
+};</code></pre>
+        </div>
+
+        <div class="section" id="storage">
+            <h2>9. File Storage & Session Management</h2>
+
+            <h3>Directory Structure</h3>
+            <div class="diagram">
+backend/data/
+├── uploads/
+│   └── {session_id}_{filename}.pdf
+├── exports/
+│   ├── test_cases_{session_id}.xlsx
+│   ├── test_cases_{session_id}.csv
+│   └── bdd_features_{session_id}.zip
+├── chromadb/
+│   └── [vector database files]
+└── logs/
+    └── app.log
+            </div>
+
+            <h3>Session Storage</h3>
+            <pre><code>active_sessions = {
+    "abc123-def456": {
+        "file_path": "uploads/abc123-def456_req.pdf",
+        "test_cases": [TestCase(...), ...],
+        "bdd_features": {...},
+        "timestamp": datetime.now()
+    }
+}</code></pre>
+        </div>
+
+        <div class="section" id="summary">
+            <h2>10. Summary</h2>
+
+            <h3>Key Architectural Decisions</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>Reason</th>
+                </tr>
+                <tr>
+                    <td>Backend Framework</td>
+                    <td>FastAPI</td>
+                    <td>Async support, auto-docs, fast</td>
+                </tr>
+                <tr>
+                    <td>LLM</td>
+                    <td>Ollama (local)</td>
+                    <td>Privacy, no costs, customizable</td>
+                </tr>
+                <tr>
+                    <td>Vector DB</td>
+                    <td>ChromaDB</td>
+                    <td>Simple, embedded, persistent</td>
+                </tr>
+                <tr>
+                    <td>Frontend</td>
+                    <td>React</td>
+                    <td>Component-based, large ecosystem</td>
+                </tr>
+            </table>
+
+            <h3>Performance Characteristics</h3>
+            <div class="success">
+                <strong>Document Processing:</strong> 1-5 seconds<br>
+                <strong>RAG Indexing:</strong> 5-15 seconds<br>
+                <strong>Test Generation:</strong> 15-30 seconds<br>
+                <strong>Total (Optimized):</strong> 25-35 seconds<br>
+                <strong>Total (Default):</strong> 90-120 seconds
+            </div>
+
+            <h3>Design Principles</h3>
+            <ul>
+                <li>✅ <strong>Modularity</strong> - Each agent is independent</li>
+                <li>✅ <strong>Privacy First</strong> - All processing local</li>
+                <li>✅ <strong>Async Processing</strong> - Non-blocking I/O</li>
+                <li>✅ <strong>Extensibility</strong> - Easy to add agents</li>
+                <li>✅ <strong>Production Ready</strong> - Error handling, logging</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📚 Conclusion</h2>
+            <p>The QA Test Case Generator represents a sophisticated, production-ready system that combines modern AI/ML techniques with solid software engineering principles. The multi-agent architecture ensures modularity and maintainability, while the RAG implementation guarantees context-aware, high-quality test case generation.</p>
+            
+            <div class="important">
+                <strong>🎯 Key Takeaway:</strong> This system demonstrates how local LLMs, vector databases, and multi-agent orchestration can create powerful, privacy-preserving AI applications without relying on cloud services.
+            </div>
+        </div>
+
+        <footer style="margin-top: 60px; padding-top: 20px; border-top: 2px solid #3498db; text-align: center; color: #7f8c8d;">
+            <p>QA Test Case Generator - Architecture Guide</p>
+            <p>Built with ❤️ using FastAPI, React, Ollama, and ChromaDB</p>
+            <p>Version 1.0 | February 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

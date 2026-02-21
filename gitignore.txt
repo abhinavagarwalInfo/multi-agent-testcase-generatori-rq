@@ -1,0 +1,173 @@
+# QA Test Case Generator - .gitignore
+# Keeps your repository clean and protects sensitive data
+
+# ==================== BACKEND ====================
+
+# Python Virtual Environment
+backend/venv/
+backend/env/
+backend/.venv/
+
+# Python Cache
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/**/*.pyd
+backend/**/.Python
+backend/**/*.so
+backend/**/*.egg
+backend/**/*.egg-info/
+backend/**/dist/
+backend/**/build/
+backend/**/.eggs/
+
+# User Data & Uploads (SENSITIVE!)
+backend/data/uploads/*
+backend/data/exports/*
+backend/data/chroma_db/
+
+# Logs (may contain sensitive info)
+backend/logs/*.log
+backend/logs/*.txt
+
+# Keep directory structure but ignore contents
+!backend/data/uploads/.gitkeep
+!backend/data/exports/.gitkeep
+!backend/logs/.gitkeep
+
+# IDE & Editor
+backend/.idea/
+backend/.vscode/
+backend/*.swp
+backend/*.swo
+backend/*~
+
+# OS Files
+backend/.DS_Store
+backend/Thumbs.db
+backend/desktop.ini
+
+# ==================== FRONTEND ====================
+
+# Dependencies
+frontend/node_modules/
+frontend/.pnp/
+frontend/.pnp.js
+
+# Testing
+frontend/coverage/
+
+# Production Build
+frontend/build/
+frontend/dist/
+frontend/.next/
+frontend/out/
+
+# Environment Variables (may contain secrets!)
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/lerna-debug.log*
+
+# IDE & Editor
+frontend/.idea/
+frontend/.vscode/
+frontend/*.swp
+frontend/*.swo
+frontend/*~
+
+# OS Files
+frontend/.DS_Store
+frontend/Thumbs.db
+frontend/desktop.ini
+
+# ==================== ROOT LEVEL ====================
+
+# Environment files with secrets
+.env
+.env.local
+.env.*.local
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Compressed Archives (if you create backups)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ==================== PROJECT SPECIFIC ====================
+
+# Temporary test files
+test_outputs/
+temp/
+tmp/
+
+# Documentation builds (if using Sphinx, MkDocs, etc.)
+docs/_build/
+docs/site/
+
+# Database files (if not using ChromaDB)
+*.db
+*.sqlite
+*.sqlite3
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# pytest cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy cache
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ==================== SECURITY ====================
+
+# API Keys & Credentials
+**/secrets.json
+**/credentials.json
+**/*.key
+**/*.pem
+**/*.cer
+**/*.crt
+
+# Configuration files with sensitive data
+**/config.local.*
+**/settings.local.*
+
+# ==================== NOTES ====================
+
+# Keep these files tracked:
+# - requirements.txt
+# - package.json
+# - README.md
+# - .gitignore itself
+# - Source code files (.py, .js, .jsx, .css, etc.)
+# - Configuration templates (.env.example, config.example.py)

@@ -1,0 +1,13 @@
+On my local Mac machine, 
+* Update IP Address in : frontend/.env file
+* terminal 1 : Ollama is running -> ollama serve
+* terminal 2 : backend is running -> cd backend
+									 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+* terminal 3 : worker is running -> cd backend
+									export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+									rq worker testcase-generation --worker-class rq.worker.SimpleWorker --with-scheduler
+* terminal 4 : frontend is running -> cd frontend
+									  npm start
+* terminal 5 :redis server is running ->  redis-server
+* terminal 6 : rq-dashboard is running -> cd backend
+										  rq-dashboard
